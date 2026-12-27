@@ -315,18 +315,21 @@ export default function MapPicker({
         </div>
       </div>
 
-      {/* Floating Map Mode Switcher (Street / 3D / Satellite / Clean) */}
+      {/* Responsive Bottom Map Controls Bar (never overlaps on 320px+ screens) */}
       <div
-        className={`absolute left-3 z-20 transition-all duration-300 ${
+        className={`pointer-events-none absolute inset-x-3 z-20 mx-auto flex max-w-5xl items-end justify-between gap-2 transition-all duration-300 sm:inset-x-4 ${
           sheetExpanded
-            ? "pointer-events-none bottom-24 opacity-0 sm:pointer-events-auto sm:bottom-6 sm:opacity-100"
-            : "bottom-[104px] opacity-100 sm:bottom-28"
+            ? "bottom-24 opacity-0 sm:bottom-6 sm:opacity-100"
+            : "bottom-[calc(6.5rem+env(safe-area-inset-bottom,0px))] opacity-100 sm:bottom-28"
         }`}
       >
+        {/* Map Mode Switcher (Street / 3D / Satellite / Clean) */}
         <div
           role="group"
           aria-label="Map view style"
-          className="glass-pill flex items-center gap-1 rounded-2xl p-1"
+          className={`glass-pill no-scrollbar flex min-w-0 max-w-full items-center gap-0.5 overflow-x-auto rounded-2xl p-1 sm:gap-1 ${
+            sheetExpanded ? "pointer-events-none sm:pointer-events-auto" : "pointer-events-auto"
+          }`}
         >
           {MAP_MODE_OPTIONS.map((option) => {
             const active = mapMode === option.id;
@@ -336,7 +339,7 @@ export default function MapPicker({
                 type="button"
                 onClick={() => handleSelectMode(option.id)}
                 aria-pressed={active}
-                className={`flex items-center gap-1 rounded-xl px-2 py-1.5 text-[11px] font-semibold transition active:scale-95 sm:gap-1.5 sm:px-2.5 sm:py-2 sm:text-xs ${
+                className={`flex shrink-0 items-center gap-1 rounded-xl px-2 py-1.5 text-[11px] font-semibold transition active:scale-95 sm:gap-1.5 sm:px-2.5 sm:py-2 sm:text-xs ${
                   active
                     ? "bg-indigo-600 text-white shadow-sm"
                     : "text-slate-700 hover:bg-slate-900/5 hover:text-slate-900"
@@ -348,37 +351,35 @@ export default function MapPicker({
             );
           })}
         </div>
-      </div>
 
-      {/* Floating GPS "Locate Me" Button */}
-      <div
-        className={`absolute right-3 z-20 flex flex-col items-end gap-2 transition-all duration-300 ${
-          sheetExpanded
-            ? "pointer-events-none bottom-24 opacity-0 sm:pointer-events-auto sm:bottom-6 sm:opacity-100"
-            : "bottom-[104px] opacity-100 sm:bottom-28"
-        }`}
-      >
-        {geoError ? (
-          <div className="glass-dark max-w-[240px] rounded-xl px-3 py-2 text-[11px] font-medium leading-snug text-slate-100">
-            {geoError}
-          </div>
-        ) : null}
-
-        <button
-          type="button"
-          onClick={handleLocateMe}
-          disabled={locating}
-          title="Locate Me via GPS"
-          aria-label="Locate Me via GPS"
-          className="glass-pill group flex h-11 items-center gap-2 rounded-2xl px-3.5 text-xs font-semibold text-slate-800 transition hover:bg-white active:scale-95 disabled:opacity-70"
+        {/* GPS "Locate Me" Button */}
+        <div
+          className={`flex shrink-0 flex-col items-end gap-2 ${
+            sheetExpanded ? "pointer-events-none sm:pointer-events-auto" : "pointer-events-auto"
+          }`}
         >
-          {locating ? (
-            <Loader2 className="h-4 w-4 animate-spin text-indigo-600" />
-          ) : (
-            <LocateFixed className="h-4 w-4 text-indigo-600 transition-transform group-hover:scale-110" />
-          )}
-          <span className="hidden sm:inline">Locate Me</span>
-        </button>
+          {geoError ? (
+            <div className="glass-dark max-w-[220px] rounded-xl px-3 py-2 text-[11px] font-medium leading-snug text-slate-100 sm:max-w-[240px]">
+              {geoError}
+            </div>
+          ) : null}
+
+          <button
+            type="button"
+            onClick={handleLocateMe}
+            disabled={locating}
+            title="Locate Me via GPS"
+            aria-label="Locate Me via GPS"
+            className="glass-pill group flex h-10 w-10 items-center justify-center gap-2 rounded-2xl text-xs font-semibold text-slate-800 transition hover:bg-white active:scale-95 disabled:opacity-70 sm:h-11 sm:w-auto sm:px-3.5"
+          >
+            {locating ? (
+              <Loader2 className="h-4 w-4 animate-spin text-indigo-600" />
+            ) : (
+              <LocateFixed className="h-4 w-4 text-indigo-600 transition-transform group-hover:scale-110" />
+            )}
+            <span className="hidden sm:inline">Locate Me</span>
+          </button>
+        </div>
       </div>
     </div>
   );

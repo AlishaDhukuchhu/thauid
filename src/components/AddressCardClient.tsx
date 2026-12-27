@@ -138,7 +138,7 @@ export default function AddressCardClient({
   };
 
   return (
-    <main className="min-h-[100dvh] bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 px-3 py-4 sm:px-6 sm:py-8">
+    <main className="min-h-[100dvh] bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 px-3 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-8">
       <div className="mx-auto max-w-lg space-y-4">
         {/* Top Utility Navigation */}
         <div className="flex items-center justify-between">

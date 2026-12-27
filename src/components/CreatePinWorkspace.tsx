@@ -304,7 +304,7 @@ export default function CreatePinWorkspace() {
       />
 
       {/* Top Floating Glassmorphic Header */}
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex flex-col gap-2 px-3 pt-3 sm:px-5 sm:pt-4">
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex flex-col gap-2 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-5 sm:pt-4">
         <div className="mx-auto flex w-full max-w-xl items-center justify-between gap-2">
           {/* Brand Pill */}
           <div className="glass-pill pointer-events-auto flex items-center gap-2.5 rounded-2xl px-3.5 py-2">
@@ -320,7 +320,7 @@ export default function CreatePinWorkspace() {
                   Nepal
                 </span>
               </div>
-              <p className="text-[11px] font-medium text-slate-500">
+              <p className="hidden text-[11px] font-medium text-slate-500 min-[375px]:block">
                 H3 Res-12 • ~3m Gate Pin
               </p>
             </div>
@@ -335,7 +335,7 @@ export default function CreatePinWorkspace() {
                 className="glass-pill flex items-center gap-1.5 rounded-2xl px-3 py-2 text-xs font-semibold text-indigo-700 transition hover:bg-white"
               >
                 <Database className="h-3.5 w-3.5" />
-                <span>Demo Mode</span>
+                <span className="hidden sm:inline">Demo Mode</span><span className="sm:hidden">Demo</span>
               </button>
             ) : null}
 
@@ -459,7 +459,7 @@ export default function CreatePinWorkspace() {
       {/* Collapsible Bottom Glassmorphic Sheet */}
       <section
         aria-label="Create ThauID Panel"
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-2 pb-2 sm:px-4 sm:pb-4"
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-4 sm:pb-4"
       >
         <div className="glass-panel pointer-events-auto flex w-full max-w-xl flex-col overflow-hidden rounded-3xl transition-all duration-300">
           {/* Drag / Toggle Handle + Live ThauID Preview Header */}
@@ -525,7 +525,7 @@ export default function CreatePinWorkspace() {
           {sheetExpanded ? (
             <form
               onSubmit={handleGenerateSubmit}
-              className="sheet-scroll max-h-[58dvh] space-y-4 overflow-y-auto border-t border-slate-200/70 px-4 pt-3.5 pb-4"
+              className="sheet-scroll max-h-[55dvh] space-y-4 overflow-y-auto border-t border-slate-200/70 px-4 pt-3.5 pb-4 sm:max-h-[60dvh]"
             >
               {/* Municipality + Ward Row */}
               <div className="grid grid-cols-3 gap-2.5">
