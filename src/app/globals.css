@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/85 backdrop-blur-md border border-slate-200/70 shadow-glass;
+  }
+
+  .glass-pill {
+    @apply bg-white/85 backdrop-blur-md border border-slate-200/70 shadow-glass-sm;
+  }
+
+  .glass-dark {
+    @apply bg-slate-900/85 backdrop-blur-md border border-slate-700/60 text-white shadow-glass;
+  }
+}
+
+/* Refine MapLibre attribution & controls for mobile glassmorphism */
+.maplibregl-ctrl-attrib {
+  font-size: 10px !important;
+  background-color: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(8px);
+  border-radius: 9999px !important;
+  margin: 0 8px 8px 0 !important;
+  padding: 2px 8px !important;
+}
+
+.maplibregl-ctrl-top-right {
+  top: 72px !important;
+  right: 12px !important;
+}
+
+.maplibregl-ctrl-group {
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.8) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.14) !important;
+  overflow: hidden;
+}
+
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid rgba(226, 232, 240, 0.8) !important;
+}
+
+/* Subtle custom scrollbars inside bottom sheet */
+.sheet-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.sheet-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sheet-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 9999px;
+}
