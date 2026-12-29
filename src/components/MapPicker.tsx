@@ -315,12 +315,12 @@ export default function MapPicker({
         </div>
       </div>
 
-      {/* Responsive Bottom Map Controls Bar (never overlaps on 320px+ screens) */}
+      {/* Responsive Bottom Map Controls Bar (mobile/tablet above sheet; desktop docked bottom-right) */}
       <div
-        className={`pointer-events-none absolute inset-x-3 z-20 mx-auto flex max-w-5xl items-end justify-between gap-2 transition-all duration-300 sm:inset-x-4 ${
+        className={`pointer-events-none absolute inset-x-3 z-20 mx-auto flex max-w-xl items-end justify-between gap-2 transition-all duration-300 sm:inset-x-4 lg:inset-x-auto lg:right-4 lg:bottom-4 lg:mx-0 lg:max-w-none lg:justify-end lg:gap-2.5 lg:opacity-100 ${
           sheetExpanded
-            ? "bottom-24 opacity-0 sm:bottom-6 sm:opacity-100"
-            : "bottom-[calc(6.5rem+env(safe-area-inset-bottom,0px))] opacity-100 sm:bottom-28"
+            ? "bottom-24 opacity-0 lg:bottom-4"
+            : "bottom-[calc(6.5rem+env(safe-area-inset-bottom,0px))] opacity-100 sm:bottom-28 lg:bottom-4"
         }`}
       >
         {/* Map Mode Switcher (Street / 3D / Satellite / Clean) */}
@@ -328,7 +328,7 @@ export default function MapPicker({
           role="group"
           aria-label="Map view style"
           className={`glass-pill no-scrollbar flex min-w-0 max-w-full items-center gap-0.5 overflow-x-auto rounded-2xl p-1 sm:gap-1 ${
-            sheetExpanded ? "pointer-events-none sm:pointer-events-auto" : "pointer-events-auto"
+            sheetExpanded ? "pointer-events-none lg:pointer-events-auto" : "pointer-events-auto"
           }`}
         >
           {MAP_MODE_OPTIONS.map((option) => {
@@ -355,7 +355,7 @@ export default function MapPicker({
         {/* GPS "Locate Me" Button */}
         <div
           className={`flex shrink-0 flex-col items-end gap-2 ${
-            sheetExpanded ? "pointer-events-none sm:pointer-events-auto" : "pointer-events-auto"
+            sheetExpanded ? "pointer-events-none lg:pointer-events-auto" : "pointer-events-auto"
           }`}
         >
           {geoError ? (

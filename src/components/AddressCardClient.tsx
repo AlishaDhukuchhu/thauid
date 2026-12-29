@@ -139,7 +139,7 @@ export default function AddressCardClient({
 
   return (
     <main className="min-h-[100dvh] bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 px-3 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-8">
-      <div className="mx-auto max-w-lg space-y-4">
+      <div className="mx-auto max-w-lg space-y-4 lg:max-w-5xl">
         {/* Top Utility Navigation */}
         <div className="flex items-center justify-between">
           <Link
@@ -170,9 +170,9 @@ export default function AddressCardClient({
         </div>
 
         {/* Main Glassmorphic Address Card */}
-        <article className="overflow-hidden rounded-3xl border border-white/15 bg-white/95 shadow-2xl backdrop-blur-md">
+        <article className="overflow-hidden rounded-3xl border border-white/15 bg-white/95 shadow-2xl backdrop-blur-md lg:grid lg:grid-cols-12">
           {/* Mini Interactive MapLibre Map */}
-          <div className="relative h-56 w-full bg-slate-200 sm:h-64">
+          <div className="relative h-56 w-full bg-slate-200 sm:h-72 lg:col-span-7 lg:h-full lg:min-h-[540px]">
             <MiniMap
               lat={address.lat}
               lng={address.lng}
@@ -186,7 +186,7 @@ export default function AddressCardClient({
             </div>
           </div>
 
-          <div className="space-y-5 p-5 sm:p-6">
+          <div className="space-y-5 p-5 sm:p-6 lg:col-span-5 lg:flex lg:flex-col lg:justify-between">
             {/* Large ThauID Header + Quick Copy & Share */}
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">

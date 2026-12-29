@@ -305,7 +305,7 @@ export default function CreatePinWorkspace() {
 
       {/* Top Floating Glassmorphic Header */}
       <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex flex-col gap-2 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-5 sm:pt-4">
-        <div className="mx-auto flex w-full max-w-xl items-center justify-between gap-2">
+        <div className="mx-auto flex w-full max-w-xl items-center justify-between gap-2 lg:max-w-none">
           {/* Brand Pill */}
           <div className="glass-pill pointer-events-auto flex items-center gap-2.5 rounded-2xl px-3.5 py-2">
             <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
@@ -352,7 +352,7 @@ export default function CreatePinWorkspace() {
 
         {/* Smart Lookup Bar (Search by ThauID Code OR Landmark / Note) */}
         {lookupOpen ? (
-          <div className="glass-panel pointer-events-auto mx-auto w-full max-w-xl overflow-hidden rounded-2xl">
+          <div className="glass-panel pointer-events-auto mx-auto w-full max-w-xl overflow-hidden rounded-2xl lg:ml-auto lg:mr-0 lg:w-[420px]">
             <form
               onSubmit={handleLookupSubmit}
               className="flex items-center gap-2 p-2"
@@ -426,7 +426,7 @@ export default function CreatePinWorkspace() {
 
         {/* Graceful Setup Banner if Supabase env vars are missing */}
         {!supabaseReady && showSetupBanner ? (
-          <div className="glass-dark pointer-events-auto mx-auto flex w-full max-w-xl items-start justify-between gap-3 rounded-2xl px-3.5 py-2.5 text-xs">
+          <div className="glass-dark pointer-events-auto mx-auto flex w-full max-w-xl items-start justify-between gap-3 rounded-2xl px-3.5 py-2.5 text-xs lg:ml-auto lg:mr-0 lg:w-[420px]">
             <div className="space-y-0.5 leading-relaxed text-slate-200">
               <p className="font-semibold text-white">
                 Running in local Demo Mode (Supabase not configured)
@@ -459,9 +459,9 @@ export default function CreatePinWorkspace() {
       {/* Collapsible Bottom Glassmorphic Sheet */}
       <section
         aria-label="Create ThauID Panel"
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-4 sm:pb-4"
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-4 sm:pb-4 lg:inset-x-auto lg:left-4 lg:bottom-4 lg:justify-start lg:p-0"
       >
-        <div className="glass-panel pointer-events-auto flex w-full max-w-xl flex-col overflow-hidden rounded-3xl transition-all duration-300">
+        <div className="glass-panel pointer-events-auto flex w-full max-w-xl flex-col overflow-hidden rounded-3xl transition-all duration-300 lg:w-[400px] xl:w-[420px]">
           {/* Drag / Toggle Handle + Live ThauID Preview Header */}
           <div className="shrink-0 px-4 pt-2 pb-2.5">
             <button
@@ -525,11 +525,11 @@ export default function CreatePinWorkspace() {
           {sheetExpanded ? (
             <form
               onSubmit={handleGenerateSubmit}
-              className="sheet-scroll max-h-[55dvh] space-y-4 overflow-y-auto border-t border-slate-200/70 px-4 pt-3.5 pb-4 sm:max-h-[60dvh]"
+              className="sheet-scroll max-h-[min(55dvh,calc(100dvh-10.5rem))] space-y-4 overflow-y-auto border-t border-slate-200/70 px-4 pt-3.5 pb-4 sm:max-h-[min(60dvh,calc(100dvh-11rem))] lg:max-h-[calc(100dvh-13rem)]"
             >
               {/* Municipality + Ward Row */}
-              <div className="grid grid-cols-3 gap-2.5">
-                <div className="col-span-2 space-y-1.5">
+              <div className="grid grid-cols-1 gap-2.5 min-[360px]:grid-cols-3">
+                <div className="min-[360px]:col-span-2 space-y-1.5">
                   <label
                     htmlFor="municipality-select"
                     className="block text-xs font-semibold uppercase tracking-wider text-slate-500"
@@ -550,7 +550,7 @@ export default function CreatePinWorkspace() {
                   </select>
                 </div>
 
-                <div className="col-span-1 space-y-1.5">
+                <div className="min-[360px]:col-span-1 space-y-1.5">
                   <label
                     htmlFor="ward-select"
                     className="block text-xs font-semibold uppercase tracking-wider text-slate-500"
